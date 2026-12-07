@@ -2,6 +2,7 @@
   "name": "starlight-docs",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.26.0",
   "version": "0.0.1",
   "scripts": {
     "test": "start-server-and-test 'pnpm preview' http://localhost:4321 'pnpm pa11y'",

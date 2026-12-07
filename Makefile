@@ -1,0 +1,42 @@
+# LABEL Maintainer="dean"  Description="https://github.com/airdb"
+SERVICE := https://airdb.wiki
+SOURCE ?= ../ferry
+
+.PHONY: all help install run dev build clean update upgrade subsite-build subsite-dev
+
+all: help
+
+help: ## Show help messages
+	@echo "Homepage - ${SERVICE}"
+	@echo
+	@echo "Usage:\tmake COMMAND"
+	@echo
+	@echo "Commands:"
+	@sed -n '/##/s/\(.*\):.*##/  \1#/p' ${MAKEFILE_LIST} | grep -v "MAKEFILE_LIST" | column -t -c 2 -s '#'
+
+install: ## Install dependencies
+	pnpm install --frozen-lockfile
+
+run: ## Run locally
+	pnpm dev
+
+dev: ## Run locally (alias of run)
+	pnpm dev
+
+build: ## Build main website
+	pnpm build
+
+clean: ## Clean build artifacts and node_modules
+	rm -rf dist/ .astro/ .subsite-build/ node_modules/
+
+update: ## Update dependencies
+	pnpm update
+
+upgrade: ## Upgrade @astrojs/starlight to latest
+	pnpm upgrade @astrojs/starlight --latest
+
+subsite-build: ## Build a subsite (e.g. make subsite-build SOURCE=../ferry)
+	CHECK_LINKS=1 pnpm subsite:build -- --source $(SOURCE)
+
+subsite-dev: ## Preview a subsite locally (e.g. make subsite-dev SOURCE=../ferry)
+	pnpm subsite:dev -- --source $(SOURCE)

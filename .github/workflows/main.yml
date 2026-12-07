@@ -1,44 +1,45 @@
-name: Deploy to GitHub Pages
+name: Deploy Docs
 
 on:
   push:
-    branches:
-      - "*"
-      - "!gh-pages"
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  deploy-gh-pages:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
         with:
-          fetch-depth: 0
+          node-version: 'lts/*'
+          cache: pnpm
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - run: make install
+
+      - run: make build
+
+      - uses: actions/upload-pages-artifact@v5
         with:
-          node-version: 20
+          path: ./dist
 
-      - uses: pnpm/action-setup@v2
-        name: Install pnpm
-        with:
-          version: 8
-          run_install: false
-
-      - name: Install Task and Dependencies
-        uses: arduino/setup-task@v2
-
-      - name: Install and build
-        run: task install && task build
-
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUBBOTTOKEN }}
-          force_orphan: true
-          cname: airdb.wiki
-          #enable_jekyll: true
-          publish_branch: gh-pages
-          publish_dir: ./dist/
-          full_commit_message: deploy ${{ github.event.head_commit.message }}
+      - id: deployment
+        uses: actions/deploy-pages@v5
