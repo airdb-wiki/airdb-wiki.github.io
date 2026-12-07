@@ -6,6 +6,16 @@
 	overflow: hidden;
 }
 
+.airdb-mermaid-header {
+	padding: 0.6rem 1rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--sl-color-gray-2);
+	border-bottom: 1px solid var(--sl-color-gray-5);
+	background: var(--sl-color-bg-sidebar);
+}
+
 .airdb-mermaid-body {
 	padding: 1.25rem 1rem;
 	overflow-x: auto;
@@ -25,4 +35,12 @@
 	font-size: 0.78rem;
 	color: var(--sl-color-gray-3);
 	white-space: pre-wrap;
+}
+
+.airdb-mermaid-caption {
+	padding: 0.5rem 1rem 0.75rem;
+	font-size: 0.8rem;
+	color: var(--sl-color-gray-3);
+	text-align: center;
+	border-top: 1px solid var(--sl-color-gray-6);
 }
