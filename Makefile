@@ -1,6 +1,5 @@
 # LABEL Maintainer="dean"  Description="https://github.com/airdb"
 SERVICE := https://airdb.wiki
-SOURCE ?= ../ferry
 
 .PHONY: all help install run dev build clean update upgrade subsite-build subsite-dev
 
@@ -35,8 +34,10 @@ update: ## Update dependencies
 upgrade: ## Upgrade @astrojs/starlight to latest
 	pnpm upgrade @astrojs/starlight --latest
 
-subsite-build: ## Build a subsite (e.g. make subsite-build SOURCE=../ferry)
-	CHECK_LINKS=1 pnpm subsite:build -- --source $(SOURCE)
+subsite-build: ## Build a subsite (make subsite-build SOURCE=../<repo>)
+	@test -n "$(SOURCE)" || { echo "Error: SOURCE is required (e.g. make subsite-build SOURCE=../<repo>)"; exit 1; }
+	CHECK_LINKS=1 pnpm subsite:build -- --source "$(SOURCE)"
 
-subsite-dev: ## Preview a subsite locally (e.g. make subsite-dev SOURCE=../ferry)
-	pnpm subsite:dev -- --source $(SOURCE)
+subsite-dev: ## Preview a subsite locally (make subsite-dev SOURCE=../<repo>)
+	@test -n "$(SOURCE)" || { echo "Error: SOURCE is required (e.g. make subsite-dev SOURCE=../<repo>)"; exit 1; }
+	pnpm subsite:dev -- --source "$(SOURCE)"

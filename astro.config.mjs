@@ -2,8 +2,6 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import markdocGrammar from './grammars/markdoc.tmLanguage.json';
-import expressiveCode from 'astro-expressive-code';
-import mdx from '@astrojs/mdx';
 
 
 export const locales = {
@@ -30,8 +28,6 @@ export default defineConfig({
 	site,
 	trailingSlash: 'always',
 	integrations: [
-		expressiveCode(),
-		mdx(),
 		starlight({
 			title: 'airdb.wiki',
 			favicon: '/favicon.png',
@@ -89,7 +85,7 @@ export default defineConfig({
 						'zh-CN': '人工智能',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'ai' },
+					items: [{ autogenerate: { directory: 'ai' } }],
 				},
 				{
 					label: 'Blockchain',
@@ -97,7 +93,7 @@ export default defineConfig({
 						'zh-CN': '区块链',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'blockchain' },
+					items: [{ autogenerate: { directory: 'blockchain' } }],
 				},
 				{
 					label: 'Cloud Computing',
@@ -105,7 +101,7 @@ export default defineConfig({
 						'zh-CN': '云计算',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'reference' },
+					items: [{ autogenerate: { directory: 'reference' } }],
 				},
 				{
 					label: 'BigData',
@@ -113,9 +109,7 @@ export default defineConfig({
 						'zh-CN': '大数据',
 					},
 					collapsed: true,
-					autogenerate: {
-						directory: 'data'
-					},
+					items: [{ autogenerate: { directory: 'data' } }],
 				},
 				{
 					label: 'Security',
@@ -123,9 +117,7 @@ export default defineConfig({
 						'zh-CN': '安全',
 					},
 					collapsed: true,
-					autogenerate: {
-						directory: 'security'
-					},
+					items: [{ autogenerate: { directory: 'security' } }],
 				},
 				{
 					label: 'Fintech',
@@ -133,20 +125,15 @@ export default defineConfig({
 						'zh-CN': '金融科技',
 					},
 					collapsed: true,
-					autogenerate: {
-						directory: 'fintech'
-					},
+					items: [{ autogenerate: { directory: 'fintech' } }],
 				},
-
 				{
 					label: 'DevOps',
 					translations: {
 						'zh-CN': '开发运维',
 					},
 					collapsed: true,
-					autogenerate: {
-						directory: 'devops'
-					},
+					items: [{ autogenerate: { directory: 'devops' } }],
 				},
 				{
 					label: 'Team',
@@ -154,61 +141,56 @@ export default defineConfig({
 						'zh-CN': '团队',
 					},
 					collapsed: true,
-					items: [{
-						label: 'Team Management',
-						translations: {
-							'zh-CN': '团队管理',
+					items: [
+						{
+							label: 'Team Management',
+							translations: {
+								'zh-CN': '团队管理',
+							},
+							collapsed: true,
+							items: [{ autogenerate: { directory: 'mgmt' } }],
 						},
-						collapsed: true,
-						autogenerate: {
-							directory: 'mgmt'
-						}
-					}, {
-						label: 'Culture',
-						translations: {
-							'zh-CN': '文化',
+						{
+							label: 'Culture',
+							translations: {
+								'zh-CN': '文化',
+							},
+							collapsed: true,
+							items: [{ autogenerate: { directory: 'culture' } }],
 						},
-						collapsed: true,
-						autogenerate: {
-							directory: 'culture'
-						}
-					}, {
-						label: 'Interview',
-						translations: {
-							'zh-CN': '面试',
+						{
+							label: 'Interview',
+							translations: {
+								'zh-CN': '面试',
+							},
+							collapsed: true,
+							items: [{ autogenerate: { directory: 'interview' } }],
 						},
-						collapsed: true,
-						autogenerate: {
-							directory: 'interview'
-						}
-					}, {
-						label: 'Style',
-						translations: {
-							'zh-CN': '风格',
+						{
+							label: 'Style',
+							translations: {
+								'zh-CN': '风格',
+							},
+							collapsed: true,
+							items: [{ autogenerate: { directory: 'style' } }],
 						},
-						collapsed: true,
-						autogenerate: {
-							directory: 'style'
-						}
-					}]
-				}, {
+					],
+				},
+				{
 					label: 'Academy',
 					translations: {
 						'zh-CN': '学院',
 					},
 					collapsed: true,
-					autogenerate: {
-						directory: 'academy'
-					}
-				}, {
+					items: [{ autogenerate: { directory: 'academy' } }],
+				},
+				{
 					label: 'About',
 					translations: {
 						'zh-CN': '关于',
 					},
 					collapsed: true,
-					autogenerate: {
-						directory: 'about'
-					},
+					items: [{ autogenerate: { directory: 'about' } }],
 				},
 			],
 			expressiveCode: { shiki: { langs: [markdocGrammar] } },

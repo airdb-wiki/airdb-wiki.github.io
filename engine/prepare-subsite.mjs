@@ -243,7 +243,7 @@ function buildAutoSidebar(docEntries, hasIndex) {
 	for (const dirName of [...subDirs].sort()) {
 		sidebar.push({
 			label: prettifyName(dirName),
-			autogenerate: { directory: dirName },
+			items: [{ autogenerate: { directory: dirName } }],
 		});
 	}
 
@@ -282,15 +282,16 @@ export function prepareSubsite({
 	fs.mkdirSync(contentDocsDir, { recursive: true });
 	fs.mkdirSync(publicOutDir, { recursive: true });
 
-	// Write Starlight content collection config
+	// Write Starlight content collection config (Astro Content Layer API)
 	fs.writeFileSync(
-		path.join(workDir, 'src', 'content', 'config.ts'),
+		path.join(workDir, 'src', 'content.config.ts'),
 		[
 			"import { defineCollection } from 'astro:content';",
+			"import { docsLoader } from '@astrojs/starlight/loaders';",
 			"import { docsSchema } from '@astrojs/starlight/schema';",
 			'',
 			'export const collections = {',
-			'\tdocs: defineCollection({ schema: docsSchema() }),',
+			'\tdocs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),',
 			'};',
 			'',
 		].join('\n'),
