@@ -10,6 +10,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "subsite:build": "node engine/build-subsite.mjs",
+    "subsite:dev": "node engine/build-subsite.mjs --dev",
+    "subsite:preview": "node engine/build-subsite.mjs --preview",
     "typecheck": "tsc --noEmit",
     "astro": "astro",
     "lunaria:build": "lunaria build",
@@ -25,6 +28,7 @@
     "astro-expressive-code": "^0.41.2",
     "culori": "^4.0.2",
     "glob": "^14.0.6",
+    "mermaid": "^12.4.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {

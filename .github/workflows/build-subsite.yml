@@ -1,0 +1,96 @@
+name: Build & Deploy Subsite Docs
+
+on:
+  workflow_call:
+    inputs:
+      base:
+        description: 'Base URL path (defaults to /<repo-name>/)'
+        required: false
+        type: string
+        default: ''
+      site:
+        description: 'Site origin URL'
+        required: false
+        type: string
+        default: 'https://airdb.wiki/'
+      engine-ref:
+        description: 'Branch or tag of airdb-wiki.github.io to build with'
+        required: false
+        type: string
+        default: 'main'
+      check-links:
+        description: 'Run starlight-links-validator during build'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout subsite docs
+        uses: actions/checkout@v7
+        with:
+          path: subsite
+
+      - name: Checkout shared docs engine
+        uses: actions/checkout@v7
+        with:
+          repository: airdb-wiki/airdb-wiki.github.io
+          ref: ${{ inputs.engine-ref }}
+          path: engine
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: pnpm
+          cache-dependency-path: engine/pnpm-lock.yaml
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Install engine dependencies
+        working-directory: engine
+        run: pnpm install --frozen-lockfile
+
+      - name: Build subsite docs
+        working-directory: engine
+        env:
+          CHECK_LINKS: ${{ inputs.check-links && '1' || '' }}
+          SUBSITE_BASE: ${{ inputs.base || format('/{0}/', github.event.repository.name) }}
+          SUBSITE_SITE: ${{ inputs.site }}
+          SUBSITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: >-
+          node engine/build-subsite.mjs
+          --source ../subsite
+          --base "$SUBSITE_BASE"
+          --site "$SUBSITE_SITE"
+          --repo "$SUBSITE_REPO_URL"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./engine/.subsite-build/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
