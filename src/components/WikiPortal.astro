@@ -1,0 +1,1013 @@
+---
+import orgData from '../data/org-projects.json';
+
+interface Props {
+	lang?: 'en' | 'zh-CN';
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh-CN';
+const prefix = isZh ? '/zh-cn' : '';
+
+const t = isZh
+	? {
+			badge: `${orgData.org} · GitHub 组织自动同步`,
+			headlineLead: '一起贡献，共建属于我们的',
+			headlineAccent: '开源世界',
+			tagline: '汇聚 AIRDB 开源项目文档、系统架构沉淀与开发者在线工具，欢迎每一位伙伴共同完善这片知识社区。',
+			illustrationAlt: 'AIRDB 开源社区成员协作共建社区星球的插画',
+			searchPlaceholder: '快速筛选项目文档、知识库分区或工具...',
+			searchHint: '按 /',
+			enterHint: 'Enter 打开',
+			matchUnit: '项匹配',
+			startBtn: '开始阅读',
+			orgBtn: '参与共建',
+			projectsTitle: '项目文档',
+			projectsCount: `${orgData.projects.length} 个活跃项目`,
+			syncedPrefix: '同步于',
+			viewOrg: '全部仓库',
+			openDocs: '阅读文档',
+			sourceCode: '源码仓库',
+			kbTitle: '知识库导航',
+			kbDesc: 'AIRDB 团队沉淀的工程体系与专题笔记',
+			toolsTitle: '开发者工具',
+			toolsDesc: '开箱即用的在线效率工具与接口文档',
+			openTool: '立即打开',
+			emptyTitle: '没有匹配的项目或文档',
+			emptyAction: '清空筛选',
+		}
+	: {
+			badge: `${orgData.org} · Synced from GitHub Org`,
+			headlineLead: 'Build, Share & Grow',
+			headlineAccent: 'Together',
+			tagline: 'An open-source documentation hub crafted by contributors — explore active projects, engineering playbooks, and developer tools in one place.',
+			illustrationAlt: 'Illustration of AIRDB open-source community contributors building a shared world together',
+			searchPlaceholder: 'Filter projects, knowledge base, or tools...',
+			searchHint: 'Press /',
+			enterHint: 'Enter to open',
+			matchUnit: 'matched',
+			startBtn: 'Get Started',
+			orgBtn: 'Contribute',
+			projectsTitle: 'Project Docs',
+			projectsCount: `${orgData.projects.length} active`,
+			syncedPrefix: 'Synced',
+			viewOrg: 'View Org',
+			openDocs: 'Read Docs',
+			sourceCode: 'Source',
+			kbTitle: 'Knowledge Base',
+			kbDesc: 'Curated engineering guides, architecture notes, and team playbooks.',
+			toolsTitle: 'Developer Tools',
+			toolsDesc: 'Ready-to-use browser utilities and interactive API specs.',
+			openTool: 'Launch',
+			emptyTitle: 'No matching projects or guides',
+			emptyAction: 'Clear filter',
+		};
+
+const knowledgeSections = [
+	{
+		key: 'guides',
+		title: isZh ? '从这里开始' : 'Start Here',
+		desc: isZh ? '站点指南、开发环境配置与日常速查' : 'Onboarding guide, dev environment setup, and daily reference.',
+		href: `${prefix}/guides/example/`,
+		keywords: 'guide start dev 指南 开发环境',
+	},
+	{
+		key: 'ai',
+		title: isZh ? '人工智能 (AI)' : 'Artificial Intelligence',
+		desc: isZh ? 'AIGC、大模型应用与机器学习算法笔记' : 'AIGC, LLM tooling, and machine learning algorithm notes.',
+		href: `${prefix}/ai/awesome/`,
+		keywords: 'ai aigc llm ml 人工智能 算法',
+	},
+	{
+		key: 'cloud',
+		title: isZh ? '云计算与架构' : 'Cloud & Architecture',
+		desc: isZh ? '云原生基础设施、分布式共识与系统设计' : 'Cloud-native infrastructure, distributed systems, and architecture.',
+		href: `${prefix}/cloud/`,
+		keywords: 'cloud k8s docker arch raft 云计算 架构',
+	},
+	{
+		key: 'data',
+		title: isZh ? '大数据与存储' : 'BigData & Storage',
+		desc: isZh ? 'ClickHouse、Hive、Presto 与数据治理策略' : 'ClickHouse, Hive, Presto, and data processing strategies.',
+		href: `${prefix}/data/`,
+		keywords: 'data bigdata clickhouse hive presto 大数据 存储',
+	},
+	{
+		key: 'devops',
+		title: isZh ? '开发运维 (DevOps)' : 'DevOps & SRE',
+		desc: isZh ? '稳定性工程、可观测性、运维工具链与 CI/CD' : 'SRE practices, reliability, observability, and automation.',
+		href: `${prefix}/devops/sre/`,
+		keywords: 'devops sre ops cicd 运维 稳定性',
+	},
+	{
+		key: 'security',
+		title: isZh ? '安全工程' : 'Security',
+		desc: isZh ? '风控、人机验证、攻防实践与系统加固' : 'Application security, anti-abuse, and defensive engineering.',
+		href: `${prefix}/security/captcha/`,
+		keywords: 'security waf captcha 安全 风控',
+	},
+	{
+		key: 'os',
+		title: isZh ? '操作系统与 Linux' : 'OS & Linux',
+		desc: isZh ? 'Linux 内核调优、Shell 工具与系统服务管理' : 'Linux administration, shell scripting, and system tooling.',
+		href: `${prefix}/os/`,
+		keywords: 'os linux shell mac ubuntu 操作系统',
+	},
+	{
+		key: 'mgmt',
+		title: isZh ? '团队与工程规范' : 'Team & Style',
+		desc: isZh ? '效能提升、代码风格、研发协作与面试体系' : 'Engineering efficiency, code style, culture, and workflows.',
+		href: `${prefix}/mgmt/efficiency/`,
+		keywords: 'team mgmt style interview culture 团队 管理 规范 面试',
+	},
+	{
+		key: 'academy',
+		title: isZh ? 'Airdb 学院' : 'Academy',
+		desc: isZh ? '专题课程、思维模型与成长路径沉淀' : 'Structured learning tracks, mental models, and team courses.',
+		href: `${prefix}/academy/`,
+		keywords: 'academy learning courses 学院 课程',
+	},
+];
+
+const ACCENTS = [
+	{ bg: 'rgba(99, 102, 241, 0.14)', border: 'rgba(99, 102, 241, 0.35)', text: '#818cf8' },
+	{ bg: 'rgba(16, 185, 129, 0.14)', border: 'rgba(16, 185, 129, 0.35)', text: '#34d399' },
+	{ bg: 'rgba(245, 158, 11, 0.14)', border: 'rgba(245, 158, 11, 0.35)', text: '#fbbf24' },
+	{ bg: 'rgba(14, 165, 233, 0.14)', border: 'rgba(14, 165, 233, 0.35)', text: '#38bdf8' },
+	{ bg: 'rgba(236, 72, 153, 0.14)', border: 'rgba(236, 72, 153, 0.35)', text: '#f472b6' },
+];
+
+function getAccent(name: string) {
+	let hash = 0;
+	for (let i = 0; i < name.length; i++) {
+		hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+	}
+	return ACCENTS[hash % ACCENTS.length];
+}
+
+function formatDate(iso?: string) {
+	if (!iso) return '';
+	return iso.slice(0, 10);
+}
+
+const syncedDate = formatDate(orgData.syncedAt);
+---
+
+<div class="wiki-portal not-content">
+	<section class="portal-hero">
+		<div class="portal-hero-copy">
+			<a class="portal-badge" href={orgData.orgUrl} target="_blank" rel="noopener noreferrer">
+				<span class="portal-badge-dot" aria-hidden="true"></span>
+				<span>{t.badge}</span>
+			</a>
+
+			<h1 class="portal-title">
+				{t.headlineLead}{' '}
+				<span class="portal-title-accent">{t.headlineAccent}</span>
+			</h1>
+
+			<p class="portal-tagline">{t.tagline}</p>
+
+			<div class="portal-actions">
+				<a class="portal-btn portal-btn-primary" href={`${prefix}/guides/example/`}>
+					{t.startBtn}
+					<span aria-hidden="true">→</span>
+				</a>
+				<a class="portal-btn portal-btn-ghost" href={orgData.orgUrl} target="_blank" rel="noopener noreferrer">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+					</svg>
+					{t.orgBtn}
+				</a>
+			</div>
+
+			<label class="portal-search">
+				<svg class="portal-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<circle cx="11" cy="11" r="7" />
+					<path d="m20 20-3.5-3.5" stroke-linecap="round" />
+				</svg>
+				<input
+					id="portal-filter-input"
+					type="search"
+					placeholder={t.searchPlaceholder}
+					autocomplete="off"
+					spellcheck="false"
+					data-match-unit={t.matchUnit}
+					data-enter-hint={t.enterHint}
+				/>
+				<span id="portal-filter-status" class="portal-filter-status" hidden></span>
+				<kbd id="portal-filter-kbd" class="portal-kbd" aria-hidden="true">{t.searchHint}</kbd>
+			</label>
+		</div>
+
+		<div class="portal-hero-visual">
+			<img
+				src="/community-contributors.svg"
+				alt={t.illustrationAlt}
+				width="540"
+				height="385"
+				loading="eager"
+				decoding="async"
+			/>
+		</div>
+	</section>
+
+	<section class="portal-section" data-portal-section>
+		<div class="portal-section-head">
+			<div class="portal-section-title-group">
+				<h2>{t.projectsTitle}</h2>
+				<span class="portal-pill">{t.projectsCount}</span>
+			</div>
+			<div class="portal-section-meta">
+				{syncedDate && <span>{t.syncedPrefix} {syncedDate}</span>}
+				<a href={orgData.orgUrl} target="_blank" rel="noopener noreferrer">{t.viewOrg} ↗</a>
+			</div>
+		</div>
+
+		<div class="portal-project-grid">
+			{orgData.projects.map((project) => {
+				const accent = getAccent(project.name);
+				const monogram = project.name.slice(0, 2).toUpperCase();
+				const searchText = `${project.name} ${project.title} ${project.description} ${project.base} ${(project.topics || []).join(' ')}`.toLowerCase();
+				return (
+					<article class="project-card" data-portal-item data-search={searchText}>
+						<div class="project-card-top">
+							<div
+								class="project-monogram"
+								style={`background:${accent.bg};border-color:${accent.border};color:${accent.text};`}
+							>
+								{monogram}
+							</div>
+							<span class="project-route">{project.base}</span>
+						</div>
+
+						<a class="project-card-body" href={project.docsUrl}>
+							<h3>{project.title}</h3>
+							<p>{project.description}</p>
+						</a>
+
+						<div class="project-card-foot">
+							<span class="project-date">{formatDate(project.pushedAt)}</span>
+							<div class="project-links">
+								<a
+									class="project-icon-link"
+									href={project.repoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									title={t.sourceCode}
+									aria-label={`${project.title} ${t.sourceCode}`}
+								>
+									<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+										<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+									</svg>
+								</a>
+								<a class="project-open-link" href={project.docsUrl}>
+									{t.openDocs} <span aria-hidden="true">→</span>
+								</a>
+							</div>
+						</div>
+					</article>
+				);
+			})}
+		</div>
+	</section>
+
+	<section class="portal-section" data-portal-section>
+		<div class="portal-section-head">
+			<div class="portal-section-title-group">
+				<h2>{t.kbTitle}</h2>
+			</div>
+			<div class="portal-section-meta">
+				<span>{t.kbDesc}</span>
+			</div>
+		</div>
+
+		<div class="portal-kb-grid">
+			{knowledgeSections.map((item) => {
+				const searchText = `${item.title} ${item.desc} ${item.keywords}`.toLowerCase();
+				return (
+					<a class="kb-card" href={item.href} data-portal-item data-search={searchText}>
+						<div class="kb-card-head">
+							<span class="kb-dot" aria-hidden="true"></span>
+							<h3>{item.title}</h3>
+							<span class="kb-arrow" aria-hidden="true">→</span>
+						</div>
+						<p>{item.desc}</p>
+					</a>
+				);
+			})}
+		</div>
+	</section>
+
+	{orgData.tools.length > 0 && (
+		<section class="portal-section" data-portal-section>
+			<div class="portal-section-head">
+				<div class="portal-section-title-group">
+					<h2>{t.toolsTitle}</h2>
+					<span class="portal-pill">{orgData.tools.length}</span>
+				</div>
+				<div class="portal-section-meta">
+					<span>{t.toolsDesc}</span>
+				</div>
+			</div>
+
+			<div class="portal-tool-grid">
+				{orgData.tools.map((tool) => {
+					const desc = isZh ? tool.description : (tool.descriptionEn || tool.description);
+					const searchText = `${tool.name} ${tool.title} ${tool.description} ${tool.descriptionEn || ''} ${tool.base}`.toLowerCase();
+					return (
+						<a class="tool-card" href={tool.docsUrl} data-portal-item data-search={searchText}>
+							<div class="tool-card-main">
+								<div class="tool-card-title">
+									<h3>{tool.title}</h3>
+									<span class="project-route">{tool.base}</span>
+								</div>
+								<p>{desc}</p>
+							</div>
+							<span class="tool-card-cta">{t.openTool} ↗</span>
+						</a>
+					);
+				})}
+			</div>
+		</section>
+	)}
+
+	<div class="portal-empty" id="portal-empty-state" hidden>
+		<p>{t.emptyTitle}</p>
+		<button type="button" id="portal-reset-btn">{t.emptyAction}</button>
+	</div>
+</div>
+
+<script>
+	function initPortalFilter() {
+		const input = document.getElementById('portal-filter-input') as HTMLInputElement | null;
+		if (!input || input.dataset.bound === '1') return;
+		input.dataset.bound = '1';
+
+		const emptyState = document.getElementById('portal-empty-state');
+		const resetBtn = document.getElementById('portal-reset-btn');
+		const statusEl = document.getElementById('portal-filter-status');
+		const kbdEl = document.getElementById('portal-filter-kbd');
+		const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-portal-section]'));
+		const items = Array.from(document.querySelectorAll<HTMLElement>('[data-portal-item]'));
+
+		function getItemUrl(el: HTMLElement): string | null {
+			if (el instanceof HTMLAnchorElement && el.href) return el.href;
+			const link = el.querySelector<HTMLAnchorElement>('a.project-card-body, a[href]');
+			return link?.href || null;
+		}
+
+		function applyFilter() {
+			const rawQuery = (input?.value || '').trim().toLowerCase();
+			const terms = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
+			let totalVisible = 0;
+
+			for (const item of items) {
+				const haystack = item.dataset.search || '';
+				const visible = terms.length === 0 || terms.every((term) => haystack.includes(term));
+				item.hidden = !visible;
+				if (visible) totalVisible++;
+			}
+
+			for (const section of sections) {
+				const hasVisible = section.querySelector('[data-portal-item]:not([hidden])') !== null;
+				section.hidden = !hasVisible;
+			}
+
+			if (emptyState) {
+				emptyState.hidden = totalVisible > 0;
+			}
+
+			if (statusEl && kbdEl) {
+				if (terms.length > 0) {
+					const unit = input?.dataset.matchUnit || 'matched';
+					const enterHint = input?.dataset.enterHint || 'Enter';
+					statusEl.textContent = totalVisible > 0 ? `${totalVisible} ${unit} · ${enterHint}` : `0 ${unit}`;
+					statusEl.hidden = false;
+					kbdEl.hidden = true;
+				} else {
+					statusEl.hidden = true;
+					kbdEl.hidden = false;
+				}
+			}
+		}
+
+		input.addEventListener('input', applyFilter);
+		input.addEventListener('search', applyFilter);
+
+		input.addEventListener('keydown', (event) => {
+			if (event.key === 'Enter') {
+				const firstVisible = items.find((item) => !item.hidden);
+				const url = firstVisible ? getItemUrl(firstVisible) : null;
+				if (url) {
+					event.preventDefault();
+					window.location.href = url;
+				}
+			}
+		});
+
+		resetBtn?.addEventListener('click', () => {
+			input.value = '';
+			applyFilter();
+			input.focus();
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (
+				event.key === '/' &&
+				document.activeElement !== input &&
+				!(document.activeElement instanceof HTMLInputElement) &&
+				!(document.activeElement instanceof HTMLTextAreaElement)
+			) {
+				event.preventDefault();
+				input.focus();
+			} else if (event.key === 'Escape' && document.activeElement === input) {
+				input.value = '';
+				applyFilter();
+				input.blur();
+			}
+		});
+	}
+
+	initPortalFilter();
+	document.addEventListener('astro:page-load', initPortalFilter);
+</script>
+
+<style>
+	.wiki-portal {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+		padding: 1.5rem 0 4rem;
+		color: var(--sl-color-text);
+	}
+
+	.wiki-portal [hidden] {
+		display: none !important;
+	}
+
+	.portal-filter-status {
+		padding: 0.14rem 0.5rem;
+		border-radius: 999px;
+		background: hsla(var(--purple-hsl, 255, 60%, 60%), 0.16);
+		color: var(--sl-color-text-accent);
+		font-size: 0.74rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	/* Split Hero */
+	.portal-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+		align-items: center;
+		gap: 2.5rem;
+		padding: 1.25rem 0 0.75rem;
+	}
+
+	.portal-hero-copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.1rem;
+	}
+
+	.portal-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.32rem 0.85rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-gray-2);
+		font-size: 0.8rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition: border-color 0.18s ease, color 0.18s ease;
+	}
+
+	.portal-badge:hover {
+		border-color: var(--sl-color-text-accent);
+		color: var(--sl-color-white);
+	}
+
+	.portal-badge-dot {
+		width: 0.48rem;
+		height: 0.48rem;
+		border-radius: 999px;
+		background: #10b981;
+		box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+	}
+
+	.portal-title {
+		margin: 0;
+		font-size: clamp(2rem, 3.8vw, 3rem);
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+		color: var(--sl-color-white);
+	}
+
+	.portal-title-accent {
+		background: linear-gradient(120deg, #53e3dc 0%, #8b80ff 55%, #f472b6 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	:root[data-theme='light'] .portal-title-accent {
+		background: linear-gradient(120deg, #0891b2 0%, #4f46e5 55%, #db2777 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.portal-tagline {
+		margin: 0;
+		max-width: 36rem;
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--sl-color-gray-2);
+	}
+
+	.portal-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.65rem;
+		margin-top: 0.15rem;
+	}
+
+	.portal-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.64rem 1.15rem;
+		border-radius: 0.75rem;
+		font-size: 0.9rem;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+	}
+
+	.portal-btn:hover {
+		transform: translateY(-1px);
+	}
+
+	.portal-btn-primary {
+		background: var(--sl-color-text-accent);
+		color: var(--sl-color-black);
+		border: 1px solid transparent;
+	}
+
+	.portal-btn-ghost {
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-white);
+		border: 1px solid var(--sl-color-gray-5);
+	}
+
+	.portal-btn-ghost:hover {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	.portal-search {
+		width: 100%;
+		max-width: 32rem;
+		margin-top: 0.25rem;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.6rem 0.85rem;
+		border-radius: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+		transition: border-color 0.18s ease, box-shadow 0.18s ease;
+	}
+
+	.portal-search:focus-within {
+		border-color: var(--sl-color-text-accent);
+		box-shadow: 0 0 0 3px hsla(var(--purple-hsl, 255, 60%, 60%), 0.2);
+	}
+
+	.portal-search-icon {
+		width: 1rem;
+		height: 1rem;
+		color: var(--sl-color-gray-3);
+		flex-shrink: 0;
+	}
+
+	.portal-search input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-white);
+		font-size: 0.9rem;
+		outline: none;
+	}
+
+	.portal-search input::placeholder {
+		color: var(--sl-color-gray-3);
+	}
+
+	.portal-kbd {
+		padding: 0.12rem 0.42rem;
+		border-radius: 0.35rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-3);
+		font-size: 0.72rem;
+		font-family: var(--sl-font-mono);
+		white-space: nowrap;
+	}
+
+	.portal-hero-visual {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.portal-hero-visual img {
+		width: 100%;
+		max-width: 34rem;
+		height: auto;
+		display: block;
+		filter: drop-shadow(0 16px 36px rgba(10, 14, 24, 0.28));
+		transition: transform 0.28s ease;
+	}
+
+	.portal-hero-visual img:hover {
+		transform: translateY(-4px);
+	}
+
+	/* Sections */
+	.portal-section {
+		display: flex;
+		flex-direction: column;
+		gap: 1.15rem;
+	}
+
+	.portal-section-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		padding-bottom: 0.65rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+	}
+
+	.portal-section-title-group {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.portal-section-head h2 {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+		color: var(--sl-color-white);
+	}
+
+	.portal-pill {
+		padding: 0.12rem 0.55rem;
+		border-radius: 999px;
+		font-size: 0.74rem;
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		background: hsla(var(--purple-hsl, 255, 60%, 60%), 0.14);
+	}
+
+	.portal-section-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		font-size: 0.84rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	.portal-section-meta a {
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+		font-weight: 500;
+	}
+
+	.portal-section-meta a:hover {
+		text-decoration: underline;
+	}
+
+	/* Project Cards */
+	.portal-project-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+		gap: 1rem;
+	}
+
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.25rem;
+		border-radius: 0.95rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+		transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+	}
+
+	.project-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--sl-color-text-accent);
+		box-shadow: 0 10px 28px -16px hsla(var(--purple-hsl, 255, 60%, 60%), 0.5);
+	}
+
+	.project-card-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.project-monogram {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.6rem;
+		border: 1px solid;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		font-family: var(--sl-font-mono);
+	}
+
+	.project-route {
+		padding: 0.18rem 0.52rem;
+		border-radius: 0.4rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-3);
+		font-size: 0.75rem;
+		font-family: var(--sl-font-mono);
+	}
+
+	.project-card-body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		text-decoration: none;
+		flex: 1;
+	}
+
+	.project-card-body h3 {
+		margin: 0;
+		font-size: 1.08rem;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+
+	.project-card:hover .project-card-body h3 {
+		color: var(--sl-color-text-accent);
+	}
+
+	.project-card-body p {
+		margin: 0;
+		font-size: 0.88rem;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.project-card-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+		font-size: 0.8rem;
+	}
+
+	.project-date {
+		color: var(--sl-color-gray-3);
+		font-family: var(--sl-font-mono);
+		font-size: 0.75rem;
+	}
+
+	.project-links {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+	}
+
+	.project-icon-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--sl-color-gray-3);
+		transition: color 0.15s ease;
+	}
+
+	.project-icon-link:hover {
+		color: var(--sl-color-white);
+	}
+
+	.project-open-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.project-open-link:hover {
+		text-decoration: underline;
+	}
+
+	/* Knowledge Base Cards */
+	.portal-kb-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+		gap: 0.85rem;
+	}
+
+	.kb-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1rem 1.1rem;
+		border-radius: 0.8rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		text-decoration: none;
+		transition: border-color 0.18s ease, transform 0.15s ease;
+	}
+
+	.kb-card:hover {
+		border-color: var(--sl-color-text-accent);
+		transform: translateY(-1px);
+	}
+
+	.kb-card-head {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.kb-dot {
+		width: 0.42rem;
+		height: 0.42rem;
+		border-radius: 999px;
+		background: var(--sl-color-text-accent);
+		flex-shrink: 0;
+	}
+
+	.kb-card-head h3 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 650;
+		color: var(--sl-color-white);
+		flex: 1;
+	}
+
+	.kb-arrow {
+		color: var(--sl-color-gray-3);
+		font-size: 0.88rem;
+		transition: transform 0.15s ease, color 0.15s ease;
+	}
+
+	.kb-card:hover .kb-arrow {
+		transform: translateX(2px);
+		color: var(--sl-color-text-accent);
+	}
+
+	.kb-card p {
+		margin: 0;
+		font-size: 0.83rem;
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+	}
+
+	/* Tool Cards */
+	.portal-tool-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+		gap: 0.9rem;
+	}
+
+	.tool-card {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.05rem 1.2rem;
+		border-radius: 0.85rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		text-decoration: none;
+		transition: border-color 0.18s ease, transform 0.15s ease;
+	}
+
+	.tool-card:hover {
+		border-color: var(--sl-color-text-accent);
+		transform: translateY(-1px);
+	}
+
+	.tool-card-main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+
+	.tool-card-title {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		flex-wrap: wrap;
+	}
+
+	.tool-card-title h3 {
+		margin: 0;
+		font-size: 0.98rem;
+		font-weight: 650;
+		color: var(--sl-color-white);
+	}
+
+	.tool-card-main p {
+		margin: 0;
+		font-size: 0.84rem;
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+	}
+
+	.tool-card-cta {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		white-space: nowrap;
+	}
+
+	.portal-empty {
+		text-align: center;
+		padding: 2.5rem 1rem;
+		border-radius: 0.9rem;
+		border: 1px dashed var(--sl-color-gray-5);
+		color: var(--sl-color-gray-2);
+	}
+
+	.portal-empty p {
+		margin: 0 0 0.85rem;
+	}
+
+	.portal-empty button {
+		padding: 0.45rem 0.9rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-white);
+		font-size: 0.84rem;
+		cursor: pointer;
+	}
+
+	.portal-empty button:hover {
+		border-color: var(--sl-color-text-accent);
+	}
+
+	@media (max-width: 900px) {
+		.portal-hero {
+			grid-template-columns: 1fr;
+			text-align: center;
+			gap: 1.75rem;
+		}
+		.portal-hero-copy {
+			align-items: center;
+		}
+		.portal-actions {
+			justify-content: center;
+		}
+		.portal-hero-visual {
+			order: -1;
+		}
+		.portal-hero-visual img {
+			max-width: 24rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.portal-kbd {
+			display: none;
+		}
+		.portal-tool-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

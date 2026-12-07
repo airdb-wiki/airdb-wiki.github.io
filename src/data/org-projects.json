@@ -1,0 +1,69 @@
+{
+  "org": "airdb-wiki",
+  "orgUrl": "https://github.com/airdb-wiki",
+  "syncedAt": "2026-12-07T14:37:22.915Z",
+  "projects": [
+    {
+      "name": "rustbox",
+      "title": "RustBox Docs",
+      "description": "安全、稳定、可定制的纯 Rust 单二进制用户态底座 — 面向 AI Agent 沙箱、云端代码执行与极简容器镜像",
+      "base": "/rustbox/",
+      "docsUrl": "https://airdb.wiki/rustbox/",
+      "repoUrl": "https://github.com/airdb/rustbox",
+      "wikiRepoUrl": "https://github.com/airdb-wiki/rustbox",
+      "pushedAt": "2026-12-07T14:20:41Z",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "noah",
+      "title": "Noah Docs",
+      "description": "Noah 物联网设备与集群管理中心的系统架构、交互流程与协议规范",
+      "base": "/noah/",
+      "docsUrl": "https://airdb.wiki/noah/",
+      "repoUrl": "https://github.com/airdb/noah",
+      "wikiRepoUrl": "https://github.com/airdb-wiki/noah",
+      "pushedAt": "2026-12-07T14:07:59Z",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "ferry",
+      "title": "Ferry Docs",
+      "description": "渡轮（Ferry）：下一代高性能、双模态统一边缘网关、CDN 与安全代理平台",
+      "base": "/ferry/",
+      "docsUrl": "https://airdb.wiki/ferry/",
+      "repoUrl": "https://github.com/airdb-wiki/ferry",
+      "wikiRepoUrl": "https://github.com/airdb-wiki/ferry",
+      "pushedAt": "2026-12-07T13:59:21Z",
+      "stars": 0,
+      "topics": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "it-tools",
+      "title": "IT-Tools",
+      "description": "面向开发者的在线实用工具集合（编解码、哈希、格式转换、网络工具等）",
+      "descriptionEn": "Handy online utilities for developers — encoding, hashing, formatting, networking, and more.",
+      "base": "/it-tools/",
+      "docsUrl": "https://airdb.wiki/it-tools/",
+      "repoUrl": "https://github.com/airdb-wiki/it-tools",
+      "wikiRepoUrl": "https://github.com/airdb-wiki/it-tools",
+      "pushedAt": "2023-11-01T16:18:30Z",
+      "topics": []
+    },
+    {
+      "name": "redoc",
+      "title": "Redoc API Docs",
+      "description": "APIs Swagger",
+      "descriptionEn": "Interactive OpenAPI / Swagger API specification viewer and documentation portal.",
+      "base": "/redoc/",
+      "docsUrl": "https://airdb.wiki/redoc/",
+      "repoUrl": "https://github.com/airdb-wiki/redoc",
+      "wikiRepoUrl": "https://github.com/airdb-wiki/redoc",
+      "pushedAt": "2022-09-15T17:34:56Z",
+      "topics": []
+    }
+  ]
+}

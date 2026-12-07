@@ -3,6 +3,9 @@ name: Deploy Docs
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily sync at 02:00 UTC (10:00 CST) to pick up new repos in github.com/airdb-wiki
+    - cron: '0 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +34,11 @@ jobs:
         uses: actions/configure-pages@v6
 
       - run: make install
+
+      - name: Sync GitHub org projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: make sync-projects
 
       - run: make build
 

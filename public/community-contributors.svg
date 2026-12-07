@@ -1,0 +1,617 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 72 1060 755" width="1060" height="755">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#a8fff7" stop-opacity="0.52"/>
+      <stop offset="52%" stop-color="#9b93ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#9b93ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glassCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a6fff8" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#53e3dc" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#2bbdb9" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="planetGrad" x1="20%" y1="15%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#c6fff9"/>
+      <stop offset="52%" stop-color="#47ded5"/>
+      <stop offset="100%" stop-color="#2b89d9"/>
+    </linearGradient>
+
+    <linearGradient id="metalRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9ba5b5"/>
+      <stop offset="35%" stop-color="#dde3ec"/>
+      <stop offset="70%" stop-color="#8f9aab"/>
+      <stop offset="100%" stop-color="#697485"/>
+    </linearGradient>
+
+    <linearGradient id="screenGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dfab8"/>
+      <stop offset="100%" stop-color="#35d484"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp white background + subtle halo -->
+  <ellipse cx="600" cy="410" rx="475" ry="320" fill="url(#bgGlow)"/>
+
+  <!-- Playful orbital community network arcs -->
+  <g opacity="0.92">
+    <path d="M 185 245 C 310 100, 890 100, 1015 245" fill="none" stroke="#8592ff" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+    <path d="M 150 365 C 260 185, 940 185, 1050 365" fill="none" stroke="#38d9cf" stroke-width="3" stroke-dasharray="8 11" stroke-linecap="round"/>
+
+    <!-- Floating git branch badge left -->
+    <g transform="translate(262, 168) rotate(-8)">
+      <rect x="-36" y="-22" width="72" height="44" rx="14" fill="#eef2ff" stroke="#12151c" stroke-width="4"/>
+      <circle cx="-13" cy="-6" r="5" fill="#6366f1" stroke="#12151c" stroke-width="2.6"/>
+      <circle cx="-13" cy="10" r="5" fill="#10b981" stroke="#12151c" stroke-width="2.6"/>
+      <circle cx="13" cy="-6" r="5" fill="#f59e0b" stroke="#12151c" stroke-width="2.6"/>
+      <path d="M -13 -1 L -13 5 M -13 5 C -13 2, 13 6, 13 -1" fill="none" stroke="#12151c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Floating code badge right -->
+    <g transform="translate(938, 174) rotate(9)">
+      <rect x="-38" y="-22" width="76" height="44" rx="14" fill="#ecfeff" stroke="#12151c" stroke-width="4"/>
+      <path d="M -14 -7 L -24 0 L -14 7 M 14 -7 L 24 0 L 14 7 M 4 -9 L -4 9" fill="none" stroke="#0891b2" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Floating heart-commit bubble top-right -->
+    <g transform="translate(808, 122) rotate(5)">
+      <rect x="-28" y="-20" width="56" height="40" rx="13" fill="#fff1f5" stroke="#12151c" stroke-width="3.8"/>
+      <path d="M 0 10 C -14 0, -16 -10, -7 -11 C -2 -11, 0 -6, 0 -6 C 0 -6, 2 -11, 7 -11 C 16 -10, 14 0, 0 10 Z" fill="#f43f5e" stroke="#12151c" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Floating music note pill near top DJ (visible on both dark & light themes) -->
+    <g transform="translate(708, 122) rotate(-6)">
+      <rect x="-22" y="-20" width="44" height="40" rx="12" fill="#fef9c3" stroke="#12151c" stroke-width="3.6"/>
+      <path d="M -5 9 L -5 -8 L 8 -11 L 8 5" fill="none" stroke="#12151c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-8.5" cy="9.5" rx="4.8" ry="3.4" transform="rotate(-18 -8.5 9.5)" fill="#12151c"/>
+      <ellipse cx="4.5" cy="5.5" rx="4.8" ry="3.4" transform="rotate(-18 4.5 5.5)" fill="#12151c"/>
+    </g>
+
+    
+    <path d="M 370 114 Q 370 128 384 128 Q 370 128 370 142 Q 370 128 356 128 Q 370 128 370 114 Z" fill="#ffd84d" stroke="#12151c" stroke-width="2.6" stroke-linejoin="round"/>
+  
+    
+    <path d="M 446 185 Q 446 194 455 194 Q 446 194 446 203 Q 446 194 437 194 Q 446 194 446 185 Z" fill="#53e3dc" stroke="#12151c" stroke-width="2.6" stroke-linejoin="round"/>
+  
+    
+    <path d="M 852 225 Q 852 236 863 236 Q 852 236 852 247 Q 852 236 841 236 Q 852 236 852 225 Z" fill="#ffd84d" stroke="#12151c" stroke-width="2.6" stroke-linejoin="round"/>
+  
+    
+    <path d="M 1035 277 Q 1035 290 1048 290 Q 1035 290 1035 303 Q 1035 290 1022 290 Q 1035 290 1035 277 Z" fill="#ff8fb8" stroke="#12151c" stroke-width="2.6" stroke-linejoin="round"/>
+  
+    
+    <path d="M 170 275 Q 170 286 181 286 Q 170 286 170 297 Q 170 286 159 286 Q 170 286 170 275 Z" fill="#53e3dc" stroke="#12151c" stroke-width="2.6" stroke-linejoin="round"/>
+  
+  </g>
+
+  <!-- Grounded cohesive oval shadow -->
+  <g fill="#0b0d13" fill-opacity="0.72">
+    <ellipse cx="600" cy="700" rx="475" ry="68"/>
+    <ellipse cx="352" cy="744" rx="76" ry="16"/>
+    <ellipse cx="848" cy="744" rx="76" ry="16"/>
+    <ellipse cx="600" cy="792" rx="92" ry="18"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- BACK LAYER CONTRIBUTORS (Left & Right Behind Core)        -->
+  <!-- ========================================================= -->
+
+  <!-- 2. BACK-LEFT: Slate-Blue Tech Contributor on Hover-Wheel -->
+  <g id="char-slate">
+    <ellipse cx="322" cy="575" rx="16" ry="22" fill="#465363" stroke="#12151c" stroke-width="4.5"/>
+    <rect x="290" y="556" width="64" height="14" rx="7" fill="#5e7085" stroke="#12151c" stroke-width="4.2"/>
+    <rect x="300" y="560" width="14" height="5" rx="2.5" fill="#53e3dc"/>
+    <rect x="330" y="560" width="14" height="5" rx="2.5" fill="#53e3dc"/>
+    <rect x="303" y="528" width="17" height="30" rx="8" fill="#2d3642" stroke="#12151c" stroke-width="4.5"/>
+    <rect x="325" y="528" width="17" height="30" rx="8" fill="#2d3642" stroke="#12151c" stroke-width="4.5"/>
+    <path d="M 274 456 Q 322 436 370 456 L 378 530 Q 322 544 266 530 Z" fill="#4c5b6e" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 322 448 L 322 534 M 292 478 L 312 478 M 332 478 L 352 478" stroke="#12151c" stroke-width="4" stroke-linecap="round"/>
+    <!-- Arm holding glowing cyan cube cleanly outside pedestal -->
+    <path d="M 362 476 Q 390 470 404 452" fill="none" stroke="#12151c" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 362 476 Q 390 470 404 452" fill="none" stroke="#5d728a" stroke-width="14" stroke-linecap="round"/>
+    
+    <g transform="translate(414, 434)">
+      <polygon points="0,-24 20.64,-12.48 0,0 -20.64,-12.48" fill="#c4fff9" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+      <polygon points="-20.64,-12.48 0,0 0,24 -20.64,12.48" fill="#49e3d9" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+      <polygon points="20.64,-12.48 0,0 0,24 20.64,12.48" fill="#25b5b0" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+    </g>
+  
+    
+    <defs>
+      <clipPath id="head-clip-322-400">
+        <ellipse cx="322" cy="400" rx="54" ry="50"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="322" cy="400" rx="54" ry="50" fill="#5f7791"/>
+      <path d="M 260 412 Q 322 456 384 394 L 386 470 L 258 470 Z" fill="#455a70" clip-path="url(#head-clip-322-400)"/>
+      <ellipse cx="303.64" cy="379" rx="12.959999999999999" ry="8" transform="rotate(-24 303.64 379)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="291.76" cy="391" r="4.05" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="322" cy="400" rx="54" ry="50" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <path d="M 297 409 Q 305 399 313 409" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 331 409 Q 339 399 347 409" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+    
+
+      <path d="M 314 422 Q 322 430 330 422" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    
+    
+    <g>
+      <path d="M 264 402 C 258 322, 386 322, 380 402" fill="none" stroke="#12151c" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 264 402 C 258 322, 386 322, 380 402" fill="none" stroke="#697482" stroke-width="9" stroke-linecap="round"/>
+      <rect x="254" y="384" width="20" height="36" rx="10" fill="#d0d7e0" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="262" cy="402" rx="5" ry="11" fill="#8d99a8"/>
+      <rect x="370" y="384" width="20" height="36" rx="10" fill="#d0d7e0" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="382" cy="402" rx="5" ry="11" fill="#8d99a8"/>
+    </g>
+  
+  </g>
+
+  <!-- 5. BACK-RIGHT: Lavender Wiki/Blueprint Contributor -->
+  <g id="char-lavender">
+    <rect x="852" y="526" width="18" height="36" rx="9" fill="#3a3356" stroke="#12151c" stroke-width="4.5"/>
+    <rect x="884" y="526" width="18" height="36" rx="9" fill="#3a3356" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="861" cy="564" rx="16" ry="9" fill="#f3f4f6" stroke="#12151c" stroke-width="4.2"/>
+    <ellipse cx="893" cy="564" rx="16" ry="9" fill="#f3f4f6" stroke="#12151c" stroke-width="4.2"/>
+    <path d="M 830 454 Q 878 434 926 454 L 932 532 Q 878 544 824 532 Z" fill="#7c68cc" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 852 486 L 904 486 L 900 518 Q 878 524 856 518 Z" fill="#6852b5" stroke="#12151c" stroke-width="3.8"/>
+    <!-- Left arm holding open docs/blueprint tablet cleanly visible -->
+    <path d="M 834 474 Q 808 468 794 452" fill="none" stroke="#12151c" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 834 474 Q 808 468 794 452" fill="none" stroke="#8f7be0" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(784, 434) rotate(-12)">
+      <rect x="-24" y="-30" width="48" height="58" rx="8" fill="#eef2ff" stroke="#12151c" stroke-width="4.2"/>
+      <line x1="-13" y1="-14" x2="13" y2="-14" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+      <line x1="-13" y1="-2" x2="9" y2="-2" stroke="#818cf8" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="-13" y1="10" x2="13" y2="10" stroke="#38d9cf" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="-8" cy="20" r="3.5" fill="#10b981"/>
+      <circle cx="4" cy="20" r="3.5" fill="#f59e0b"/>
+    </g>
+    
+    <defs>
+      <clipPath id="head-clip-878-400">
+        <ellipse cx="878" cy="400" rx="54" ry="50"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="878" cy="400" rx="54" ry="50" fill="#9482e0"/>
+      <path d="M 816 412 Q 878 456 940 394 L 942 470 L 814 470 Z" fill="#735fc2" clip-path="url(#head-clip-878-400)"/>
+      <ellipse cx="859.64" cy="379" rx="12.959999999999999" ry="8" transform="rotate(-24 859.64 379)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="847.76" cy="391" r="4.05" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="878" cy="400" rx="54" ry="50" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <ellipse cx="861" cy="406" rx="5" ry="9.5" fill="#12151c"/>
+      <circle cx="859" cy="402.5" r="2" fill="#ffffff"/>
+      <path d="M 886 408 Q 895 400 904 408" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+    
+
+      <ellipse cx="847" cy="416" rx="8" ry="4.5" fill="#ff7aa2" fill-opacity="0.58"/>
+      <ellipse cx="909" cy="416" rx="8" ry="4.5" fill="#ff7aa2" fill-opacity="0.58"/>
+    
+
+      <path d="M 870 422 Q 878 430 886 422" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    
+    
+    <g>
+      <path d="M 820 402 C 814 322, 942 322, 936 402" fill="none" stroke="#12151c" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 820 402 C 814 322, 942 322, 936 402" fill="none" stroke="#e9d5ff" stroke-width="9" stroke-linecap="round"/>
+      <rect x="810" y="384" width="20" height="36" rx="10" fill="#c4b5fd" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="818" cy="402" rx="5" ry="11" fill="#8b5cf6"/>
+      <rect x="926" y="384" width="20" height="36" rx="10" fill="#c4b5fd" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="938" cy="402" rx="5" ry="11" fill="#8b5cf6"/>
+    </g>
+  
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CENTERPIECE: GLOWING COMMUNITY WORLD CAPSULE & PEDESTAL   -->
+  <!-- ========================================================= -->
+  <g id="community-core">
+    <!-- Base pedestal -->
+    <ellipse cx="600" cy="654" rx="164" ry="44" fill="#596373" stroke="#12151c" stroke-width="5.5"/>
+    <path d="M 436 604 L 436 654 A 164 44 0 0 0 764 654 L 764 604 Z" fill="url(#metalRim)" stroke="#12151c" stroke-width="5.5" stroke-linejoin="round"/>
+    <ellipse cx="600" cy="604" rx="164" ry="42" fill="#8b97a8" stroke="#12151c" stroke-width="5.5"/>
+
+    <!-- Glowing Cyan Glass Chamber (taller window so the entire world shines clearly!) -->
+    <path d="M 454 374 L 454 596 A 146 36 0 0 0 746 596 L 746 374 Z" fill="url(#glassCyan)" stroke="#12151c" stroke-width="5.5"/>
+
+    <!-- Miniature Shared World / Community Globe clearly centered inside glass -->
+    <g id="mini-world">
+      <!-- Subtle orbit ring -->
+      <ellipse cx="600" cy="512" rx="116" ry="30" fill="none" stroke="#ffffff" stroke-opacity="0.58" stroke-width="3.5" stroke-dasharray="8 8"/>
+
+      <!-- Cute modular community buildings perched on top of planet (100% unobstructed!) -->
+      <rect x="562" y="424" width="22" height="32" rx="4" fill="#ffe27a" stroke="#12151c" stroke-width="3.6"/>
+      <rect x="568" y="431" width="5" height="6" rx="1" fill="#ffffff"/>
+      <rect x="576" y="431" width="5" height="6" rx="1" fill="#ffffff"/>
+
+      <rect x="588" y="410" width="26" height="46" rx="5" fill="#a78bfa" stroke="#12151c" stroke-width="3.6"/>
+      <rect x="594" y="418" width="5" height="6" rx="1" fill="#ffffff"/>
+      <rect x="603" y="418" width="5" height="6" rx="1" fill="#ffffff"/>
+      <rect x="594" y="429" width="5" height="6" rx="1" fill="#ffffff"/>
+      <rect x="603" y="429" width="5" height="6" rx="1" fill="#ffffff"/>
+
+      <rect x="618" y="428" width="20" height="28" rx="4" fill="#ff8fb8" stroke="#12151c" stroke-width="3.6"/>
+      <rect x="625" y="435" width="6" height="6" rx="1" fill="#ffffff"/>
+
+      <!-- Planet Sphere -->
+      <circle cx="600" cy="512" r="70" fill="url(#planetGrad)" stroke="#12151c" stroke-width="5"/>
+      <!-- Continents -->
+      <path d="M 556 492 Q 582 472 614 486 Q 622 508 596 520 Q 566 522 556 492 Z" fill="#6ef5a8" stroke="#12151c" stroke-width="3.2"/>
+      <path d="M 622 518 Q 646 508 662 528 Q 652 550 626 548 Q 612 538 622 518 Z" fill="#6ef5a8" stroke="#12151c" stroke-width="3.2"/>
+      <path d="M 554 538 Q 576 532 588 552 Q 578 568 558 562 Z" fill="#6ef5a8" stroke="#12151c" stroke-width="3.2"/>
+
+      <!-- Orbiting contributor nodes -->
+      <circle cx="500" cy="508" r="9.5" fill="#ffe27a" stroke="#12151c" stroke-width="3.2"/>
+      <circle cx="700" cy="502" r="9.5" fill="#ff8fb8" stroke="#12151c" stroke-width="3.2"/>
+      <circle cx="522" cy="454" r="7.5" fill="#a78bfa" stroke="#12151c" stroke-width="3"/>
+      <circle cx="680" cy="454" r="7.5" fill="#6ef5a8" stroke="#12151c" stroke-width="3"/>
+
+      <!-- Planet glossy highlight -->
+      <ellipse cx="570" cy="476" rx="18" ry="10" transform="rotate(-30 570 476)" fill="#ffffff" fill-opacity="0.54"/>
+    </g>
+
+    <!-- Glass reflections -->
+    <rect x="472" y="400" width="16" height="172" rx="8" fill="#ffffff" fill-opacity="0.42"/>
+    <rect x="496" y="414" width="7" height="122" rx="3.5" fill="#ffffff" fill-opacity="0.32"/>
+
+    <!-- Top Rim Platform of Pedestal -->
+    <path d="M 438 338 L 438 380 A 162 42 0 0 0 762 380 L 762 338 Z" fill="url(#metalRim)" stroke="#12151c" stroke-width="5.5" stroke-linejoin="round"/>
+    <ellipse cx="600" cy="338" rx="162" ry="42" fill="#cfd6e2" stroke="#12151c" stroke-width="5.5"/>
+    <ellipse cx="600" cy="338" rx="134" ry="30" fill="#aeb7c7" stroke="#12151c" stroke-width="3.5"/>
+
+    <!-- Front Control Console Box on Pedestal Base -->
+    <rect x="520" y="586" width="160" height="58" rx="18" fill="#464d59" stroke="#12151c" stroke-width="5"/>
+    <rect x="536" y="598" width="128" height="32" rx="11" fill="#2c313a" stroke="#12151c" stroke-width="3.8"/>
+    <circle cx="560" cy="614" r="9.5" fill="#5ff29b" stroke="#12151c" stroke-width="3.2"/>
+    <circle cx="557" cy="611" r="2.8" fill="#ffffff" fill-opacity="0.7"/>
+    <rect x="582" y="606" width="66" height="6.5" rx="3.2" fill="#53e3dc"/>
+    <rect x="582" y="618" width="42" height="5.5" rx="2.8" fill="#8b95a8"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- TOP-CENTER: ARCHITECT / DJ CONTRIBUTOR ATOP THE PLATFORM  -->
+  <!-- ========================================================= -->
+  <g id="char-top-architect">
+    <!-- Left Speaker / Synth box -->
+    <rect x="478" y="280" width="44" height="58" rx="8" fill="#636d7d" stroke="#12151c" stroke-width="4.5"/>
+    <circle cx="500" cy="300" r="11" fill="#3a404c" stroke="#12151c" stroke-width="3.5"/>
+    <circle cx="500" cy="300" r="4" fill="#9ca6b8"/>
+    <circle cx="500" cy="324" r="6" fill="#53e3dc" stroke="#12151c" stroke-width="3"/>
+
+    <!-- Right Glowing Green Terminal Monitor -->
+    <g>
+      <rect x="656" y="266" width="76" height="66" rx="12" fill="#d9dfe8" stroke="#12151c" stroke-width="4.8"/>
+      <rect x="665" y="275" width="58" height="44" rx="7" fill="url(#screenGreen)" stroke="#12151c" stroke-width="3.8"/>
+      <path d="M 670 301 L 682 301 L 688 286 L 696 310 L 704 293 L 718 293" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="682" y="332" width="24" height="10" rx="4" fill="#8b95a8" stroke="#12151c" stroke-width="3.5"/>
+    </g>
+
+    <!-- Legs & Sneakers -->
+    <rect x="562" y="296" width="24" height="36" rx="10" fill="#a66338" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="574" cy="332" rx="20" ry="12" fill="#c93e3e" stroke="#12151c" stroke-width="4.5"/>
+    <path d="M 556 332 Q 574 338 592 332" fill="none" stroke="#ffffff" stroke-width="4"/>
+
+    <g transform="translate(618, 322) rotate(-14)">
+      <rect x="-22" y="-14" width="44" height="28" rx="12" fill="#c93e3e" stroke="#12151c" stroke-width="4.5"/>
+      <rect x="-22" y="5" width="44" height="9" rx="4.5" fill="#ffffff" stroke="#12151c" stroke-width="3.5"/>
+      <path d="M -8 -7 L 8 1 M 8 -7 L -8 1" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Torso -->
+    <path d="M 548 242 Q 598 224 648 242 L 642 310 Q 598 322 554 310 Z" fill="#5a4942" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 572 242 Q 598 260 624 242" fill="none" stroke="#f5c542" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 572 242 Q 598 260 624 242" fill="none" stroke="#12151c" stroke-width="2.2" stroke-dasharray="5 5"/>
+    <!-- Arms -->
+    <path d="M 552 258 Q 528 272 520 288" fill="none" stroke="#12151c" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 552 258 Q 528 272 520 288" fill="none" stroke="#c98353" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 644 258 Q 664 274 666 292" fill="none" stroke="#12151c" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 644 258 Q 664 274 666 292" fill="none" stroke="#c98353" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="658" cy="292" r="8" fill="#f5c542" stroke="#12151c" stroke-width="3.5"/>
+
+    
+    <defs>
+      <clipPath id="head-clip-598-184">
+        <ellipse cx="598" cy="184" rx="60" ry="56"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="598" cy="184" rx="60" ry="56" fill="#c98353"/>
+      <path d="M 530 196 Q 598 246 666 178 L 668 260 L 528 260 Z" fill="#a66338" clip-path="url(#head-clip-598-184)"/>
+      <ellipse cx="577.6" cy="160.48" rx="14.399999999999999" ry="8.96" transform="rotate(-24 577.6 160.48)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="564.4" cy="173.92" r="4.5" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="598" cy="184" rx="60" ry="56" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <ellipse cx="581" cy="186" rx="5" ry="9.5" fill="#12151c"/>
+      <ellipse cx="615" cy="186" rx="5" ry="9.5" fill="#12151c"/>
+      <circle cx="579" cy="182.5" r="2" fill="#ffffff"/>
+      <circle cx="613" cy="182.5" r="2" fill="#ffffff"/>
+    
+
+      <path d="M 564 204 Q 598 196 632 204 L 622 230 Q 598 239 574 230 Z" fill="#4f4844" stroke="#12151c" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M 591 212 L 605 221 M 605 212 L 591 221" stroke="#d9c6a5" stroke-width="3.8" stroke-linecap="round"/>
+    
+    
+    <g>
+      <path d="M 534 184 C 528 98, 668 98, 662 184" fill="none" stroke="#12151c" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 534 184 C 528 98, 668 98, 662 184" fill="none" stroke="#f5f0dc" stroke-width="9" stroke-linecap="round"/>
+      <rect x="524" y="166" width="20" height="36" rx="10" fill="#9ca6b5" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="532" cy="184" rx="5" ry="11" fill="#697485"/>
+      <rect x="652" y="166" width="20" height="36" rx="10" fill="#9ca6b5" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="664" cy="184" rx="5" ry="11" fill="#697485"/>
+    </g>
+  
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- MID-SIDE CONTRIBUTORS (Far Left & Far Right)              -->
+  <!-- ========================================================= -->
+
+  <!-- 3. FAR-LEFT: Cobalt Blue Coffee Contributor -->
+  <g id="char-cobalt">
+    <rect x="164" y="616" width="22" height="44" rx="10" fill="#2b313d" stroke="#12151c" stroke-width="4.8"/>
+    <rect x="198" y="616" width="22" height="44" rx="10" fill="#2b313d" stroke="#12151c" stroke-width="4.8"/>
+    <ellipse cx="175" cy="664" rx="22" ry="12" fill="#e5e7eb" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="209" cy="664" rx="22" ry="12" fill="#e5e7eb" stroke="#12151c" stroke-width="4.5"/>
+    <path d="M 148 548 Q 192 528 236 548 L 240 626 Q 192 638 144 626 Z" fill="#f5e6c8" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 148 548 L 168 548 L 166 626 L 144 626 Z" fill="#2d78c8" stroke="#12151c" stroke-width="4"/>
+    <path d="M 216 548 L 236 548 L 240 626 L 218 626 Z" fill="#2d78c8" stroke="#12151c" stroke-width="4"/>
+    <path d="M 146 566 Q 130 588 136 610" fill="none" stroke="#12151c" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 146 566 Q 130 588 136 610" fill="none" stroke="#2d78c8" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 236 566 Q 258 578 268 568" fill="none" stroke="#12151c" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 236 566 Q 258 578 268 568" fill="none" stroke="#2d78c8" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(276, 560)">
+      <path d="M -14 -16 L 14 -16 L 10 16 L -10 16 Z" fill="#fbbf24" stroke="#12151c" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-16" rx="14" ry="5.5" fill="#ffffff" stroke="#12151c" stroke-width="3.5"/>
+    </g>
+    
+    <defs>
+      <clipPath id="head-clip-192-490">
+        <ellipse cx="192" cy="490" rx="56" ry="52"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="192" cy="490" rx="56" ry="52" fill="#2d78c8"/>
+      <path d="M 128 502 Q 192 548 256 484 L 258 562 L 126 562 Z" fill="#1e5aa0" clip-path="url(#head-clip-192-490)"/>
+      <ellipse cx="172.96" cy="468.16" rx="13.44" ry="8.32" transform="rotate(-24 172.96 468.16)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="160.64" cy="480.64" r="4.2" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="192" cy="490" rx="56" ry="52" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <ellipse cx="175" cy="496" rx="5" ry="9.5" fill="#12151c"/>
+      <ellipse cx="209" cy="496" rx="5" ry="9.5" fill="#12151c"/>
+      <circle cx="173" cy="492.5" r="2" fill="#ffffff"/>
+      <circle cx="207" cy="492.5" r="2" fill="#ffffff"/>
+    
+
+      <path d="M 184 512 Q 192 520 200 512" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- 6. FAR-RIGHT: Crimson Red Builder Lifting a Golden Block -->
+  <g id="char-crimson">
+    <rect x="968" y="616" width="22" height="44" rx="10" fill="#a8373b" stroke="#12151c" stroke-width="4.8"/>
+    <rect x="1004" y="616" width="22" height="44" rx="10" fill="#a8373b" stroke="#12151c" stroke-width="4.8"/>
+    <ellipse cx="979" cy="664" rx="22" ry="12" fill="#525a66" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="1015" cy="664" rx="22" ry="12" fill="#525a66" stroke="#12151c" stroke-width="4.5"/>
+    <rect x="958" y="604" width="78" height="24" rx="8" fill="#cbd5e1" stroke="#12151c" stroke-width="4.5"/>
+    <path d="M 950 542 Q 996 522 1042 542 L 1044 612 Q 996 622 948 612 Z" fill="#c9494c" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left arm reaching up with golden puzzle cube cleanly separated from yellow character -->
+    <path d="M 952 558 Q 926 546 914 516" fill="none" stroke="#12151c" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 952 558 Q 926 546 914 516" fill="none" stroke="#c9494c" stroke-width="16" stroke-linecap="round"/>
+    
+    <g transform="translate(910, 488)">
+      <polygon points="0,-25 21.5,-13 0,0 -21.5,-13" fill="#fff099" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+      <polygon points="-21.5,-13 0,0 0,25 -21.5,13" fill="#fbbf24" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+      <polygon points="21.5,-13 0,0 0,25 21.5,13" fill="#d97706" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+    </g>
+  
+    <!-- Right arm -->
+    <path d="M 1042 562 Q 1060 584 1050 608" fill="none" stroke="#12151c" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 1042 562 Q 1060 584 1050 608" fill="none" stroke="#c9494c" stroke-width="16" stroke-linecap="round"/>
+    
+      <ellipse cx="1006" cy="476" rx="76" ry="67" fill="#f6c7d0" fill-opacity="0.76" stroke="#12151c" stroke-width="5"/>
+      <path d="M 986 448 C 1018 430, 1054 458, 1046 498" fill="none" stroke="#e49bab" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="1020" cy="458" r="14" fill="#f2a7b8" stroke="#12151c" stroke-width="3.5"/>
+      <circle cx="1034" cy="476" r="12" fill="#f2a7b8" stroke="#12151c" stroke-width="3.5"/>
+    
+
+    <defs>
+      <clipPath id="head-clip-994-484">
+        <ellipse cx="994" cy="484" rx="56" ry="52"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="994" cy="484" rx="56" ry="52" fill="#c9494c"/>
+      <path d="M 930 496 Q 994 542 1058 478 L 1060 556 L 928 556 Z" fill="#a13236" clip-path="url(#head-clip-994-484)"/>
+      <ellipse cx="974.96" cy="462.16" rx="13.44" ry="8.32" transform="rotate(-24 974.96 462.16)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="962.64" cy="474.64" r="4.2" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="994" cy="484" rx="56" ry="52" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <ellipse cx="977" cy="490" rx="5" ry="9.5" fill="#12151c"/>
+      <ellipse cx="1011" cy="490" rx="5" ry="9.5" fill="#12151c"/>
+      <circle cx="975" cy="486.5" r="2" fill="#ffffff"/>
+      <circle cx="1009" cy="486.5" r="2" fill="#ffffff"/>
+    
+
+      <g transform="translate(1021, 500) rotate(-26)">
+        <rect x="-11" y="-5" width="22" height="10" rx="4" fill="#a8c9e8" stroke="#12151c" stroke-width="3"/>
+        <line x1="-3" y1="-5" x2="-3" y2="5" stroke="#12151c" stroke-width="2"/>
+        <line x1="3" y1="-5" x2="3" y2="5" stroke="#12151c" stroke-width="2"/>
+      </g>
+    
+
+      <path d="M 986 506 Q 994 514 1002 506" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- FRONT LAYER CONTRIBUTORS (Active Building Foreground)     -->
+  <!-- ========================================================= -->
+
+  <!-- 4. FRONT-LEFT: Mint Teal Engineer with Goggles & Wrench -->
+  <g id="char-mint">
+    <!-- Glowing cable connecting to central pedestal -->
+    <path d="M 432 652 C 464 650, 486 622, 520 620" fill="none" stroke="#12151c" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 432 652 C 464 650, 486 622, 520 620" fill="none" stroke="#53e3dc" stroke-width="5" stroke-linecap="round"/>
+
+    <rect x="326" y="684" width="20" height="36" rx="9" fill="#2c3a40" stroke="#12151c" stroke-width="4.5"/>
+    <rect x="358" y="684" width="20" height="36" rx="9" fill="#2c3a40" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="336" cy="722" rx="20" ry="11" fill="#ffae42" stroke="#12151c" stroke-width="4.2"/>
+    <ellipse cx="368" cy="722" rx="20" ry="11" fill="#ffae42" stroke="#12151c" stroke-width="4.2"/>
+
+    <path d="M 304 620 Q 352 600 400 620 L 404 692 Q 352 704 300 692 Z" fill="#264653" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="324" y="644" width="56" height="32" rx="8" fill="#3a6b7e" stroke="#12151c" stroke-width="3.8"/>
+    <path d="M 398 636 Q 422 642 432 630" fill="none" stroke="#12151c" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 398 636 Q 422 642 432 630" fill="none" stroke="#38b8a4" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(444, 616) rotate(32)">
+      <rect x="-6" y="-20" width="12" height="44" rx="5" fill="#d0d7e2" stroke="#12151c" stroke-width="3.8"/>
+      <path d="M -14 -24 A 14 14 0 1 0 14 -24 L 6 -16 L -6 -16 Z" fill="#d0d7e2" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+    </g>
+    
+    <defs>
+      <clipPath id="head-clip-352-562">
+        <ellipse cx="352" cy="562" rx="54" ry="50"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="352" cy="562" rx="54" ry="50" fill="#38b8a4"/>
+      <path d="M 290 574 Q 352 618 414 556 L 416 632 L 288 632 Z" fill="#249181" clip-path="url(#head-clip-352-562)"/>
+      <ellipse cx="333.64" cy="541" rx="12.959999999999999" ry="8" transform="rotate(-24 333.64 541)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="321.76" cy="553" r="4.05" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="352" cy="562" rx="54" ry="50" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <g>
+        <path d="M 302 542 Q 352 528 402 542" fill="none" stroke="#2c3340" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="333" cy="538" r="15.5" fill="#ffae42" stroke="#12151c" stroke-width="4.5"/>
+        <circle cx="333" cy="538" r="9.5" fill="#a8f5f0" stroke="#12151c" stroke-width="3"/>
+        <circle cx="330" cy="535" r="3.2" fill="#ffffff"/>
+        <circle cx="371" cy="538" r="15.5" fill="#ffae42" stroke="#12151c" stroke-width="4.5"/>
+        <circle cx="371" cy="538" r="9.5" fill="#a8f5f0" stroke="#12151c" stroke-width="3"/>
+        <circle cx="368" cy="535" r="3.2" fill="#ffffff"/>
+        <rect x="347" y="534" width="10" height="7" rx="3" fill="#ffae42" stroke="#12151c" stroke-width="3.5"/>
+      </g>
+    
+
+      <ellipse cx="335" cy="568" rx="5" ry="9.5" fill="#12151c"/>
+      <ellipse cx="369" cy="568" rx="5" ry="9.5" fill="#12151c"/>
+      <circle cx="333" cy="564.5" r="2" fill="#ffffff"/>
+      <circle cx="367" cy="564.5" r="2" fill="#ffffff"/>
+    
+
+      <path d="M 344 584 Q 352 592 360 584" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- 7. FRONT-RIGHT: Sunny Gold Contributor Planting a Glowing Sprout -->
+  <g id="char-gold">
+    <rect x="822" y="684" width="20" height="36" rx="9" fill="#3b362e" stroke="#12151c" stroke-width="4.5"/>
+    <rect x="854" y="684" width="20" height="36" rx="9" fill="#3b362e" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="832" cy="722" rx="20" ry="11" fill="#38b8a4" stroke="#12151c" stroke-width="4.2"/>
+    <ellipse cx="864" cy="722" rx="20" ry="11" fill="#38b8a4" stroke="#12151c" stroke-width="4.2"/>
+
+    <path d="M 800 620 Q 848 600 896 620 L 900 692 Q 848 704 796 692 Z" fill="#f59e0b" stroke="#12151c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 848 612 L 848 696" stroke="#12151c" stroke-width="4"/>
+    <path d="M 802 636 Q 776 640 766 626" fill="none" stroke="#12151c" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 802 636 Q 776 640 766 626" fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(756, 616)">
+      <path d="M -14 0 L 14 0 L 10 22 L -10 22 Z" fill="#d97757" stroke="#12151c" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M 0 0 L 0 -22" stroke="#12151c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 0 -12 C -20 -26, -24 -4, 0 -4 Z" fill="#4ade80" stroke="#12151c" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 0 -16 C 20 -30, 24 -8, 0 -8 Z" fill="#22c55e" stroke="#12151c" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+    
+    <defs>
+      <clipPath id="head-clip-848-562">
+        <ellipse cx="848" cy="562" rx="54" ry="50"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="848" cy="562" rx="54" ry="50" fill="#f3b744"/>
+      <path d="M 786 574 Q 848 618 910 556 L 912 632 L 784 632 Z" fill="#cf9122" clip-path="url(#head-clip-848-562)"/>
+      <ellipse cx="829.64" cy="541" rx="12.959999999999999" ry="8" transform="rotate(-24 829.64 541)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="817.76" cy="553" r="4.05" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="848" cy="562" rx="54" ry="50" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <path d="M 823 571 Q 831 561 839 571" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 857 571 Q 865 561 873 571" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+    
+
+      <ellipse cx="817" cy="578" rx="8" ry="4.5" fill="#ff7aa2" fill-opacity="0.58"/>
+      <ellipse cx="879" cy="578" rx="8" ry="4.5" fill="#ff7aa2" fill-opacity="0.58"/>
+    
+
+      <path d="M 840 584 Q 848 592 856 584" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- 8. FRONT-CENTER: Plum & Pink Puffer Contributor (Grounded Lower, Cozy Puffer Pockets!) -->
+  <g id="char-pink-puffer">
+    <rect x="570" y="734" width="22" height="34" rx="10" fill="#3a3345" stroke="#12151c" stroke-width="4.8"/>
+    <rect x="608" y="734" width="22" height="34" rx="10" fill="#3a3345" stroke="#12151c" stroke-width="4.8"/>
+    <ellipse cx="581" cy="772" rx="22" ry="12" fill="#524a5e" stroke="#12151c" stroke-width="4.5"/>
+    <ellipse cx="619" cy="772" rx="22" ry="12" fill="#524a5e" stroke="#12151c" stroke-width="4.5"/>
+
+    <!-- Cozy Ribbed Pink Puffer Jacket with puffy side sleeves -->
+    <path d="M 540 656 Q 600 634 660 656 C 676 686, 670 728, 650 744 Q 600 756 550 744 C 530 728, 524 686, 540 656 Z" fill="#efb3cf" stroke="#12151c" stroke-width="5.2" stroke-linejoin="round"/>
+    <!-- Puffer horizontal quilting -->
+    <path d="M 538 684 Q 600 696 662 684 M 539 714 Q 600 726 661 714" fill="none" stroke="#d489ad" stroke-width="3.8"/>
+    <!-- Center zipper -->
+    <line x1="600" y1="652" x2="600" y2="748" stroke="#12151c" stroke-width="4"/>
+    <!-- Cozy tucked-hand pocket seams (matches reference puffer vibe!) -->
+    <path d="M 552 688 Q 564 708 576 720" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M 648 688 Q 636 708 624 720" fill="none" stroke="#12151c" stroke-width="4.2" stroke-linecap="round"/>
+
+    <!-- Crossbody mini pager/badge -->
+    <path d="M 558 658 L 634 724" fill="none" stroke="#4a4054" stroke-width="7.5" stroke-linecap="round"/>
+    <rect x="582" y="704" width="36" height="28" rx="7" fill="#d9dfe8" stroke="#12151c" stroke-width="4"/>
+    <rect x="589" y="711" width="22" height="12" rx="3" fill="#6ef5a8" stroke="#12151c" stroke-width="2.6"/>
+
+    <!-- Head & Pink Headphones -->
+    
+    <defs>
+      <clipPath id="head-clip-600-604">
+        <ellipse cx="600" cy="604" rx="54" ry="50"/>
+      </clipPath>
+    </defs>
+    <g>
+      <ellipse cx="600" cy="604" rx="54" ry="50" fill="#6c3a5e"/>
+      <path d="M 538 616 Q 600 660 662 598 L 664 674 L 536 674 Z" fill="#4d2643" clip-path="url(#head-clip-600-604)"/>
+      <ellipse cx="581.64" cy="583" rx="12.959999999999999" ry="8" transform="rotate(-24 581.64 583)" fill="#ffffff" fill-opacity="0.48"/>
+      <circle cx="569.76" cy="595" r="4.05" fill="#ffffff" fill-opacity="0.42"/>
+      <ellipse cx="600" cy="604" rx="54" ry="50" fill="none" stroke="#12151c" stroke-width="5.2"/>
+    </g>
+  
+
+      <path d="M 575 613 Q 583 603 591 613" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 609 613 Q 617 603 625 613" fill="none" stroke="#12151c" stroke-width="5" stroke-linecap="round"/>
+    
+
+      <ellipse cx="569" cy="620" rx="8" ry="4.5" fill="#ff7aa2" fill-opacity="0.58"/>
+      <ellipse cx="631" cy="620" rx="8" ry="4.5" fill="#ff7aa2" fill-opacity="0.58"/>
+    
+    
+    <g>
+      <path d="M 542 604 C 536 524, 664 524, 658 604" fill="none" stroke="#12151c" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 542 604 C 536 524, 664 524, 658 604" fill="none" stroke="#8d7394" stroke-width="9" stroke-linecap="round"/>
+      <rect x="532" y="586" width="20" height="36" rx="10" fill="#f79bc4" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="540" cy="604" rx="5" ry="11" fill="#ffd4e7"/>
+      <rect x="648" y="586" width="20" height="36" rx="10" fill="#f79bc4" stroke="#12151c" stroke-width="4.8"/>
+      <ellipse cx="660" cy="604" rx="5" ry="11" fill="#ffd4e7"/>
+    </g>
+  
+  </g>
+</svg>
