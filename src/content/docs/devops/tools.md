@@ -23,11 +23,11 @@ https://init.airdb.host/osinit/ubuntu_init.sh
 
 # Part 2 - Development Environment
 
-[Git](cmd/git.md)
+[Git](/academy/dev_tool/git/)
 
 [SourceTree](https://www.sourcetreeapp.com/)
 
-[Node](cmd/node.md)
+[Node](https://nodejs.org/learn)
 
 [Helm Repo](https://www.airdb.com/helm/)
 
@@ -35,14 +35,14 @@ https://init.airdb.host/osinit/ubuntu_init.sh
 
 ## Container Tools
 
-[Docker](cmd/docker.md)
+[Docker](/cloud/docker/)
 
 run docker with non-root
 https://docs.docker.com/engine/install/linux-postinstall/
 
 [kubectl-iexec](https://github.com/gabeduke/kubectl-iexec)
 
-[Vagrant](cmd/vagrant.md)
+[Vagrant](https://developer.hashicorp.com/vagrant/docs)
 
 ## Infra as Code
 

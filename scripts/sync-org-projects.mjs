@@ -12,6 +12,10 @@ const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const EXCLUDED_REPOS = new Set(['.github', `${ORG}.github.io`, 'images']);
 const BACKUP_PATTERN = /([-_](bak|backup))$/i;
 
+const localOnly = process.argv.includes('--local');
+const snapshot = fs.existsSync(outputPath) ? JSON.parse(fs.readFileSync(outputPath, 'utf8')) : null;
+const previous = new Map((snapshot?.org === ORG ? snapshot.projects : []).map((p) => [p.name, p]));
+
 const KNOWN_TOOLS = {
 	'it-tools': {
 		title: 'IT-Tools',
@@ -50,16 +54,48 @@ async function fetchJson(url) {
 	return res.json();
 }
 
-async function tryFetchDocsJson(org, repoName, defaultBranch) {
+async function fetchDocsJson(org, repoName, defaultBranch) {
 	const branch = defaultBranch || 'main';
-	const rawUrl = `https://raw.githubusercontent.com/${org}/${repoName}/${branch}/docs.json`;
-	try {
-		const res = await fetch(rawUrl, { headers: { 'User-Agent': 'airdb-wiki-portal-sync' } });
-		if (!res.ok) return null;
-		return await res.json();
-	} catch {
-		return null;
+	const url = `https://raw.githubusercontent.com/${org}/${repoName}/${branch}/docs.json`;
+	const res = await fetch(url, { headers: { 'User-Agent': 'airdb-wiki-portal-sync' }, signal: AbortSignal.timeout(12000) });
+	if (res.status === 404) return null;
+	if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+	return res.json();
+}
+
+function projectDetails(name, config, fallback) {
+	const base = normalizeBase(config?.base, name);
+	const docsUrl = `${SITE_ORIGIN}${base}`;
+	const localizedUrls = {};
+	for (const [key, locale] of Object.entries(config?.locales ?? {})) {
+		const slug = key === 'root' ? config.rootLocalePath : key;
+		if (locale.lang && slug) localizedUrls[locale.lang] = `${docsUrl}${slug}/`;
 	}
+	return {
+		title: config?.title || fallback.title,
+		description: config?.description || fallback.description,
+		base,
+		docsUrl,
+		localizedUrls,
+		repoUrl: config?.github || fallback.repoUrl,
+	};
+}
+
+// Only read known public repositories. Never publish an unrelated local checkout.
+function refreshLocalProjects() {
+	if (!previous.size) throw new Error('Run the GitHub sync first to discover public projects.');
+	const updated = [];
+	for (const [name, project] of previous) {
+		const file = path.resolve(rootDir, '..', name, 'docs.json');
+		if (!fs.existsSync(file)) continue;
+		const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+		Object.assign(project, projectDetails(name, config, project));
+		updated.push(name);
+	}
+	if (!updated.length) throw new Error('No sibling project configurations found.');
+	// Keep the timestamp of the last GitHub sync.
+	fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + '\n');
+	console.log(`[sync-org-projects] Refreshed locally: ${updated.join(', ')}`);
 }
 
 function prettifyName(name) {
@@ -69,6 +105,7 @@ function prettifyName(name) {
 }
 
 async function main() {
+	if (localOnly) return refreshLocalProjects();
 	console.log(`[sync-org-projects] Fetching repositories from github.com/${ORG}...`);
 
 	const repos = [];
@@ -115,19 +152,25 @@ async function main() {
 			}
 
 			// Probe docs.json for shared-engine documentation sites (or explicit wiki-project topic)
-			const docsJson = repo.has_pages || topics.includes('wiki-project')
-				? await tryFetchDocsJson(ORG, repo.name, repo.default_branch)
-				: null;
-
+			const cached = previous.get(repo.name);
+			if (!repo.has_pages && !topics.includes('wiki-project') && !cached) return;
+			let docsJson;
+			try {
+				docsJson = await fetchDocsJson(ORG, repo.name, repo.default_branch);
+			} catch (error) {
+				if (!cached) throw error;
+				console.warn(`[sync-org-projects] Keeping ${repo.name}: ${error.message}`);
+				projects.push(cached);
+				return;
+			}
 			if (docsJson || topics.includes('wiki-project')) {
-				const base = normalizeBase(docsJson?.base, repo.name);
 				projects.push({
 					name: repo.name,
-					title: docsJson?.title || `${prettifyName(repo.name)} Docs`,
-					description: docsJson?.description || repo.description || `${prettifyName(repo.name)} documentation`,
-					base,
-					docsUrl: `${SITE_ORIGIN}${base}`,
-					repoUrl: docsJson?.github || repo.html_url,
+					...projectDetails(repo.name, docsJson, {
+						title: `${prettifyName(repo.name)} Docs`,
+						description: repo.description || `${prettifyName(repo.name)} documentation`,
+						repoUrl: repo.html_url,
+					}),
 					wikiRepoUrl: repo.html_url,
 					pushedAt: repo.pushed_at,
 					stars: repo.stargazers_count || 0,
@@ -156,7 +199,7 @@ async function main() {
 }
 
 main().catch((err) => {
-	if (fs.existsSync(outputPath)) {
+	if (!localOnly && previous.size) {
 		console.warn(`[sync-org-projects] Warning: sync failed (${err.message}); keeping existing snapshot at ${outputPath}`);
 		process.exit(0);
 	}

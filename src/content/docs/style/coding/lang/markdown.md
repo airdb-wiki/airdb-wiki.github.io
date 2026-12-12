@@ -256,15 +256,15 @@ uppercase;`／`text-transform: lowercase;` 对表现形式进行定义。
 
 用法：
 
-> 请 [提交一个 issue](#) 并分配给相关同事。
+> 请 [提交一个 issue](https://github.com/airdb-wiki/airdb-wiki.github.io/issues/new) 并分配给相关同事。
 
-> 访问我们网站的最新动态，请 [点击这里](#) 进行订阅！
+> 想了解社区动态，请 [点击这里](/guides/today/) 查看。
 
 对比用法：
 
-> 请[提交一个 issue](#) 并分配给相关同事。
+> 请[提交一个 issue](https://github.com/airdb-wiki/airdb-wiki.github.io/issues/new) 并分配给相关同事。
 
-> 访问我们网站的最新动态，请[点击这里](#)进行订阅！
+> 想了解社区动态，请[点击这里](/guides/today/)查看。
 
 ### 简体中文使用直角引号
 

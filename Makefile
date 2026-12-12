@@ -1,7 +1,7 @@
 # LABEL Maintainer="dean"  Description="https://github.com/airdb"
 SERVICE := https://airdb.wiki
 
-.PHONY: all help install run dev build sync-projects clean update upgrade subsite-build subsite-dev
+.PHONY: all help install run dev build sync-projects sync-projects-local clean update upgrade subsite-build subsite-dev
 
 all: help
 
@@ -23,10 +23,13 @@ dev: ## Run locally (alias of run)
 	pnpm dev
 
 build: ## Build main website
-	pnpm build
+	CHECK_LINKS=1 pnpm build
 
 sync-projects: ## Sync project list from github.com/airdb-wiki
 	node scripts/sync-org-projects.mjs
+
+sync-projects-local: ## Refresh known public projects from sibling repositories offline
+	node scripts/sync-org-projects.mjs --local
 
 clean: ## Clean build artifacts and node_modules
 	rm -rf dist/ .astro/ .subsite-build/ node_modules/

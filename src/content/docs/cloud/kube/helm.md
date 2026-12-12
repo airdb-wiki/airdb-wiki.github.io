@@ -7,7 +7,7 @@ Airdb Helm
 
 ![](https://github.com/airdb/sailor/workflows/Go/badge.svg)
 
-Helm Package Repo. [Heml index.yaml](/helm/index.yaml)
+Helm Package Repo. [Helm index.yaml](https://airdb.com/helm/index.yaml)
 
 ## Usage
 

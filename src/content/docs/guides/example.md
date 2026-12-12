@@ -1,36 +1,16 @@
 ---
 title: Welcome
-description: A guide in my new Starlight docs site.
+description: Meet the Airdb community and learn how to contribute or apply for membership.
 ---
 
-Hey there, I think you may interested in our team.
+Airdb contributors build open-source projects and share engineering knowledge. Start with a project that interests you or help someone improve a guide.
 
-So let me give a brief.
-
-Previous the [airdb team](http://airdb.team) is a non-profit organization which alway help non-organization to maintain their websites, and keep the sites safty.
-
-### Intro
-
-- [Intro](intro/intro.md)
-- ...
-
-### Rules
-
-- [rules](rules/rules.md)
-- ...
+- [Meet the team](https://airdb.wiki/mgmt/en/team/)
+- [Read the community guidelines](https://airdb.wiki/mgmt/en/team/conduct/)
 
 ## Community Basic Rules
 
-🫱 🏻<200d>🫲l🏿 Be respectful
-
-👨🏼  <200d>🚒
-Be helpful
-
-🙇🏼   Be polite
-
-🖖🏾   Be excellent to each other
-
-⛔ No spam
+Be respectful, offer help when you can, and keep discussions free of spam.
 
 ## How to join us?
 

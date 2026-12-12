@@ -7,17 +7,17 @@ description: 工作报告
 
 ## 2019 年
 
-[4 月报告](2019m4.html)
-[5 月报告](2019m5.html)
+[4 月报告](/contribution/report/2019m4/)
+[5 月报告](/contribution/report/2019m5/)
 
 ## 2018 年
 
-[Q3 周报](2018q3.html)
+[Q3 周报](/contribution/report/2018q3/)
 
-[Q4 周报](2018q4.html)
+[Q4 周报](/contribution/report/2018q4/)
 
 [其他工作](https://github.com/bbhj/intro/projects/1)
 
 ## 学习体会
 
-[douNine](douNine.html)
+[douNine](/academy/growth/dounine/)
