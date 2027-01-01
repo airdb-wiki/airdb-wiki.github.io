@@ -25,7 +25,7 @@
     "astro": "^7.4.7",
     "astro-expressive-code": "^0.44.1",
     "culori": "^4.0.2",
-    "glob": "^14.0.6",
+    "glob": "^15.0.19",
     "mermaid": "^12.4.1",
     "sharp": "^0.35.5",
     "zod": "^4.6.7"
